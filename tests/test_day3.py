@@ -17,7 +17,6 @@ def test_fresh_copy_part_2(valid_user):
     assert valid_user["username"] == "kv_tester"
 
 
-
 def test_guest_user(guest_user):
     # Part 1 changed its copy. Do we still get the original?
     assert guest_user["role"] == "guest"
