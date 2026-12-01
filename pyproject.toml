@@ -1,3 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unified-test-framework"
+version = "0.1.0"
+description = "Scalable multi-platform test automation framework"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy", "pre-commit"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+utf = ["py.typed"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-v --strict-markers"
@@ -18,3 +38,4 @@ select = ["E", "W", "F", "I", "B", "UP"]
 python_version = "3.12"
 warn_unused_ignores = true
 warn_return_any = true
+mypy_path = "src"
